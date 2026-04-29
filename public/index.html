@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Agent Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Multi-Agent Presales Demo</p>
+        <h1>Knowledge Agent Studio</h1>
+        <p class="lead">
+          一个可演示的“知识库问答 + 售前材料生成 Agent”样板。前端直接展示检索、推理、校验三段式流程，适合拿来做作品集、汇报或 GitHub 展示。
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="metric">
+          <span>知识源</span>
+          <strong id="kbCount">8</strong>
+        </div>
+        <div class="metric">
+          <span>Agent 流程</span>
+          <strong>3 Steps</strong>
+        </div>
+        <div class="metric">
+          <span>输出类型</span>
+          <strong>Q&A / Proposal</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-title">
+          <h2>知识问答</h2>
+          <p>输入客户问题，返回带依据的回答和 Agent 执行轨迹。</p>
+        </div>
+        <form id="qaForm">
+          <label for="question">问题</label>
+          <textarea id="question" name="question" rows="5">我们想给制造业售前团队做一个 AI 知识助手，能解决什么问题？</textarea>
+          <button type="submit">生成回答</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="panel-title">
+          <h2>售前方案生成</h2>
+          <p>输入客户背景后，自动生成可交付的方案初稿。</p>
+        </div>
+        <form id="proposalForm">
+          <label for="customerName">客户名称</label>
+          <input id="customerName" name="customerName" value="华东智造集团" />
+
+          <label for="industry">行业</label>
+          <input id="industry" name="industry" value="制造业" />
+
+          <label for="requirements">客户需求</label>
+          <textarea id="requirements" name="requirements" rows="4">希望整合历史方案、产品资料和 FAQ，提升客户咨询响应速度，并自动生成售前方案摘要。</textarea>
+
+          <label for="constraints">约束条件</label>
+          <textarea id="constraints" name="constraints" rows="3">要求 8 周内完成一期上线，保留人工审核流程，并优先复用现有文档资产。</textarea>
+
+          <button type="submit">生成方案</button>
+        </form>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-title">
+          <h2>结果面板</h2>
+          <p>展示 Agent 输出、引用来源和执行过程。</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="output">输出</button>
+          <button class="tab" data-tab="trace">Trace</button>
+          <button class="tab" data-tab="sources">Sources</button>
+        </div>
+
+        <div id="output" class="tab-content active">
+          <pre id="resultText" class="result-text">点击左侧任一按钮开始演示。</pre>
+        </div>
+
+        <div id="trace" class="tab-content">
+          <div id="traceList" class="trace-list"></div>
+        </div>
+
+        <div id="sources" class="tab-content">
+          <div id="sourceList" class="source-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="knowledge-strip">
+      <div class="strip-header">
+        <h2>示例知识库</h2>
+        <p>用于模拟产品资料、案例、实施方法论和 ROI 口径。</p>
+      </div>
+      <div id="kbGrid" class="kb-grid"></div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
